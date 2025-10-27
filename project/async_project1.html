@@ -1,0 +1,39 @@
+<!-- on clicking start button background should start changing and stop background should stop changing , change color using hex code -->
+ <!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Number Guessing Game</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body style="background-color: #212121; color: #fff">
+   
+    <h1>Start should change the Background color every second</h1>
+    <button id="start">Start</button>
+    <button id="stop">Stop</button>
+    <script src="chaiaurcode.js"></script>
+  </body>
+  <script>
+    const start = document.querySelector('#start');
+const stop = document.querySelector('#stop');
+let print;
+start.addEventListener('click', () => {
+  print = setInterval(function () {
+    let color = '#';
+    let str = '0123456789ABCDEF';
+    for (let i = 0; i < 6; i++) {
+      let index = Math.floor(Math.random() * 16);
+      color = color + str[index];
+    }
+    document.querySelector('body').style.backgroundColor=color
+  }, 1000);
+});
+stop.addEventListener('click',()=>{
+  clearInterval(print)
+})
+
+  </script>
+</html>

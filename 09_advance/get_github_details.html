@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub User Fetch</title>
+    <style>
+        img{
+            height: 200px;
+            width: 200px;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+    <form>
+        <label>Enter Github UserName</label>
+        <input type="text" id="UserName">
+        <button type="submit">Submit</button>
+    </form>
+    <div></div>
+    
+    
+
+<script>
+const div = document.querySelector('div');
+
+document.querySelector('form').addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    let username = document.querySelector('#UserName').value;
+    let url = `https://api.github.com/users/${username}`;
+    console.log(url);
+    let xhr=new XMLHttpRequest();
+    xhr.open('GET',url);
+    xhr.onreadystatechange=function(){
+        if(xhr.readyState==4){
+            let data=JSON.parse(this.responseText);
+            div.innerHTML=`<img src="${data.avatar_url}" alt=""><br><p>${data.name}</p><p>Follwers:<span>${data.followers}</span></p><p>Followings:<span>${data.following}</span></p></p><p>Repository Created:<span>${data.public_repos}</span></p>`;
+        }
+    }
+    xhr.send()
+});
+</script>
+</body>
+</html>

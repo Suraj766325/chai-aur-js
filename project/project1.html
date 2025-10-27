@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container{
+            display: flex;
+            gap: 4px;
+            position: absolute;
+            top: 40%;
+        }
+        .button{
+            height: 20vw;
+            width: 20vw;
+            border: 1px solid black;
+        }
+        #grey{
+            background-color: grey;
+        }
+        #blue{
+            background-color: blue;
+        }
+        #yellow{
+            background-color: yellow;
+        }
+        #green{
+            background-color: green;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="button" id="grey"></div>
+        <div class="button" id="blue"></div>
+        <div class="button" id="yellow"></div>
+        <div class="button" id="green"></div>
+    </div>
+</body>
+<script>
+    let buttons=document.querySelectorAll('.button');
+    let body=document.querySelector('body');
+    buttons.forEach((button)=>{
+        console.log(button)
+        button.addEventListener('click',(e)=>{
+            console.log(e)
+            console.log(e.target)
+            body.style.backgroundColor=e.target.id;
+        })
+    })
+</script>
+</html>

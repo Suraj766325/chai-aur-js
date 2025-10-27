@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="background-color: black;">
+    <div class="parent">
+        <div class="day" style="color: white;">Monday</div>
+        <div class="day" style="color: white;">Tuesday</div>
+        <div class="day" style="color: white;">Wednesday</div>
+        <div class="day" style="color: white;">Thrusday</div>
+    </div>
+    
+</body>
+<script>
+    let div=document.createElement('div')
+    console.log(div)
+    div.className="main"
+    div.id=Math.floor(Math.random()*10+1)
+    div.setAttribute('title','chai aur code')
+    div.style.backgroundColor='green'
+    div.style.color='white'
+    div.style.padding='10px'
+    div.innerText='chai aur code'
+    document.querySelector('head').append(div)
+</script>
+</html>

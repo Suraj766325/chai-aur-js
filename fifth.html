@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="background-color: black; color: white;">
+    <ul class="language">
+        <li>javascript</li>
+    </ul>
+</body>
+<script>
+    function lang(temp){
+    let li=document.createElement('li')
+    li.innerText=temp;
+    document.querySelector('.language').appendChild(li);
+    }
+    lang("c++");
+    function lang2(temp){
+        let li=document.createElement('li')
+        li.appendChild(document.createTextNode(temp))
+        document.querySelector('.language').appendChild(li)
+    }
+    lang2("ruby");
+
+    //edit second language
+    let secondLang=document.querySelector('li:nth-child(2)')
+    let li=document.createElement('li')
+    li.appendChild(document.createTextNode('python'))
+    secondLang.replaceWith(li);
+
+
+    //edit first language
+    let firstLang=document.querySelector('li:first-child')
+    firstLang.outerHTML='<li>mongoDB</li>'
+    
+
+    //remove last language
+    let lastLang=document.querySelector('li:last-child');
+    lastLang.remove();
+
+
+</script>
+</html>

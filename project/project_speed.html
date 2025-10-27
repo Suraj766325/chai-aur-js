@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        span{
+            font-size: 20px;
+            font-weight: bolder;
+        }
+    </style>
+</head>
+<body>
+    <p id="input">
+        <span>d</span>
+        <span>a</span>
+        <span>i</span>
+        <span>l</span>
+        <span>y</span>
+        <span>_ </span>
+        <span>e</span>
+        <span>a</span>
+        <span>t</span>
+        <span>_</span>
+        <span>m</span>
+        <span>a</span>
+        <span>n</span>
+        <span>g</span>
+        <span>o</span>
+        <span>e</span>
+        <span>s</span>
+    </p>
+    <input type="text"  autofocus>
+    <p> Number of key pressed = <span id="id">0</span></p>
+    <p>Time Left=<span id="sec">5</span>sec</p>
+
+</body>
+<script>
+    let input = document.querySelectorAll('#input span');
+    let index=0;
+    document.addEventListener('keydown',(e)=>{
+        let original=input[index].innerText;
+        let typed=e.key;
+        if(typed==original) input[index].style.color='green';
+        else                input[index].style.color='red';
+        index++;
+    })
+    
+</script>
+</html>
